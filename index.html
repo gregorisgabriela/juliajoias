@@ -75,7 +75,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
 .btn--light{background:var(--white);color:var(--ink)}.btn--light i{background:var(--ink);color:var(--white)}
 .top .btn{justify-self:end}
-.hero__body{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;padding-top:calc(110*var(--u))}
+.hero__body{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;align-self:center;padding-top:calc(24*var(--u))}
 .title{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(64px,calc(150*var(--u)),190px);line-height:.86;letter-spacing:-.035em}
 .title span{display:block;overflow:hidden;padding-bottom:.06em}
 .title span>b{display:block;font-weight:300}
@@ -158,6 +158,25 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 @keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-6%)}60%{transform:translate(-3%,5%)}80%{transform:translate(6%,2%)}}
 .page-grain{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.4;background-size:200px 200px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E")}
+
+/* ---------- buy ---------- */
+.buy-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(17,17,17,.3)}
+.btn--ghost i{background:var(--ink);color:var(--white)}
+.btn--buy{height:52px;padding:0 8px 0 26px;font-size:15px}
+.btn--buy i{width:36px;height:36px}
+.btn--buy .dot{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.22);margin-right:2px}
+.chap__buy{margin-top:22px}
+.chap .btn{pointer-events:auto}
+.float-buy{position:fixed;z-index:60;right:24px;bottom:max(24px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 10px 0 22px;border-radius:999px;background:#25d366;color:#0b0b0b;font-size:15px;font-weight:500;
+  box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 30px rgba(0,0,0,.28);opacity:0;transform:translateY(16px) scale(.96);pointer-events:none;transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+.float-buy.show{opacity:1;transform:none;pointer-events:auto}
+.float-buy:hover{transform:translateY(-2px)}
+.float-buy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.float-buy i{width:38px;height:38px;border-radius:50%;background:#0b0b0b;color:#25d366;display:grid;place-items:center}
+.float-buy small{display:block;font-size:11px;opacity:.7;font-weight:400;line-height:1}
+.float-buy span{line-height:1.15}
+body.menu-open .float-buy{opacity:0;pointer-events:none}
 
 /* ---------- mobile menu ---------- */
 .burger{display:none;position:relative;z-index:80;width:44px;height:44px;border-radius:999px;place-content:center;gap:5px;cursor:pointer;background:var(--ink);border:0}
@@ -277,6 +296,9 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
   .picker{display:none}
   .burger{display:grid}
   .top .btn{display:none}
+  .float-buy{right:16px;left:16px;justify-content:space-between}
+  .chap__buy{margin-top:14px}
+  .chap .btn--buy{height:46px}
   .chap__photo{width:100%}
   .chap__photo:after{background:linear-gradient(0deg,var(--black) 18%,rgba(11,11,11,.55) 52%,rgba(11,11,11,.1) 100%)}
   .chap__text{left:20px;right:20px;top:auto;bottom:40px;width:auto;transform:translateY(calc(var(--t) * -60px))}
@@ -306,12 +328,13 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <div class="page-grain" aria-hidden="true"></div>
+<a class="float-buy" id="floatBuy" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Julia%20Joias%20e%20quero%20comprar%20um%20anel%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener" aria-label="Compre agora pelo WhatsApp"><span>Compre agora<small>pelo WhatsApp</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c.3 1.9 1.7 3.5 3.6 4.2l1.2-1.1 2 .9-.5 1.6c-3.9.2-7.3-3.2-7.1-7.1l1.6-.5.9 2z"/></svg></i></a>
 <div class="menu" id="menu">
   <a href="#colecao" style="--i:0">Coleção</a>
   <a href="#manifesto" style="--i:1">Conceito</a>
   <a href="#filmes" style="--i:2">Filmes</a>
   <a href="#sob-medida" style="--i:3">Sob medida</a>
-  <a class="btn" href="https://ig.me/m/juliac.joias" target="_blank" rel="noopener" style="--i:4">Pedir orçamento <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
+  <a class="btn" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Julia%20Joias%20e%20quero%20comprar%20um%20anel%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener" style="--i:4">Compre agora <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
 </div>
 
 <header class="hero" id="topo">
@@ -335,7 +358,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
       <a href="#filmes">Filmes</a>
       <a href="#sob-medida">Sob medida</a>
     </div>
-    <a class="btn" href="https://ig.me/m/juliac.joias" target="_blank" rel="noopener">Orçamento <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
+    <a class="btn" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Julia%20Joias%20e%20quero%20comprar%20um%20anel%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener">Compre agora <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
     <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </nav>
 
@@ -348,7 +371,10 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
       </h1>
       <div class="about rise" style="--d:.7s">
         <p>Cinco anéis moldados à mão, cada um nascido de uma pergunta sobre a luz, a sombra, a água, a ruptura e o tempo.</p>
-        <a class="btn" href="#colecao">Ver a coleção <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></i></a>
+        <div class="buy-row">
+          <a class="btn btn--buy" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Julia%20Joias%20e%20quero%20comprar%20um%20anel%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Compre agora <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
+          <a class="btn btn--ghost" href="#colecao">Ver a coleção <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></i></a>
+        </div>
       </div>
     </div>
     <div class="side">
@@ -404,6 +430,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
           <q>O círculo é fechado em sua forma e infinito em tudo que existe além dele.</q>
           <p class="chap__body">O ponto, o interior, a circunferência e tudo o que ainda não conheço.</p>
           <div class="chap__meta mono"><span>Prata 950</span><b>R$ 500</b></div>
+          <a class="btn btn--light btn--buy chap__buy" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Quero%20comprar%20o%20anel%20Sol%20%28R%24%20500%29%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Comprar Sol <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
         </div>
         <figure class="chap__still"><img src="img/sol-still.jpg" alt="Sinete redondo em prata com um ponto gravado no centro" width="900" height="1125" loading="lazy"></figure>
       </article>
@@ -416,6 +443,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
           <q>Uma coisa bela é uma alegria para sempre.</q>
           <p class="chap__body">Inspirada na joalheria clássica, feita para atravessar tendências e permanecer.</p>
           <div class="chap__meta mono"><span>Latão banhado a ouro</span><b>R$ 700</b></div>
+          <a class="btn btn--light btn--buy chap__buy" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Quero%20comprar%20o%20anel%20Rel%C3%ADquia%20%28R%24%20700%29%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Comprar Relíquia <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
         </div>
         <figure class="chap__still"><img src="img/reliquia-still.jpg" alt="Anel dourado texturizado com pedra vermelha" width="900" height="1125" loading="lazy"></figure>
       </article>
@@ -428,6 +456,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
           <q>O que a sombra revela sobre a luz?</q>
           <p class="chap__body">A zircônia negra no centro, densa e silenciosa; ao redor, a prata desenha o contraste.</p>
           <div class="chap__meta mono"><span>Prata 950 · Zircônia negra</span><b>R$ 700</b></div>
+          <a class="btn btn--light btn--buy chap__buy" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Quero%20comprar%20o%20anel%20Eclipse%20%28R%24%20700%29%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Comprar Eclipse <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
         </div>
         <figure class="chap__still"><img src="img/eclipse-still.jpg" alt="Anel de prata com zircônia negra retangular" width="900" height="1125" loading="lazy"></figure>
       </article>
@@ -440,6 +469,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
           <q>O que quebra o reflexo que antes era perfeito?</q>
           <p class="chap__body">Um toque modifica a água e, por mais breve que seja, permanece em movimento.</p>
           <div class="chap__meta mono"><span>Prata 950</span><b>R$ 550</b></div>
+          <a class="btn btn--light btn--buy chap__buy" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Quero%20comprar%20o%20anel%20Ryab%20%28R%24%20550%29%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Comprar Ryab <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
         </div>
         <figure class="chap__still"><img src="img/ryab-still.jpg" alt="Anel de prata com relevo de ondas" width="900" height="1125" loading="lazy"></figure>
       </article>
@@ -452,6 +482,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
           <q>Cada ruptura é única. Nenhum padrão se repete.</q>
           <p class="chap__body">Como no kintsugi, o que quebrou não é descartado: a imperfeição é valorizada.</p>
           <div class="chap__meta mono"><span>Prata 950</span><b>R$ 600</b></div>
+          <a class="btn btn--light btn--buy chap__buy" href="https://wa.me/5519999856124?text=Ol%C3%A1%21%20Quero%20comprar%20o%20anel%20Breccia%20%28R%24%20600%29%20da%20cole%C3%A7%C3%A3o%20O%20que%20permanece." target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Comprar Breccia <i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></a>
         </div>
         <figure class="chap__still"><img src="img/breccia-still.jpg" alt="Anel de prata com uma rachadura escura" width="900" height="1125" loading="lazy"></figure>
       </article>
@@ -648,6 +679,12 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
     var lio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('lit',e.intersectionRatio>.75)})},{threshold:[0,.75,1]});
     document.querySelectorAll('.film').forEach(function(f){lio.observe(f)});
   }
+
+  // floating buy button: shows after the hero
+  (function(){var fb=document.getElementById('floatBuy'),h=document.querySelector('.hero'),c=document.getElementById('colecao'),inHero=true,inCol=false;
+    function f(){fb.classList.toggle('show',!inHero&&!inCol)}
+    new IntersectionObserver(function(es){inHero=es[0].isIntersecting;f()},{threshold:.15}).observe(h);
+    new IntersectionObserver(function(es){inCol=es[0].isIntersecting&&es[0].intersectionRect.height>innerHeight*.5;f()},{threshold:[0,.1,.2,.3,.5,.7,1]}).observe(c)})();
 
   // mobile menu
   (function(){
