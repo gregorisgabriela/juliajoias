@@ -379,7 +379,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
     </div>
     <div class="side">
       <div class="facts mono rise" style="--d:.8s">
-        <span><b>Prata 950</b></span>
+        <span><b id="fMat">Prata 950</b></span>
         <span>Envios para todo o Brasil</span>
       </div>
       <a class="feature rise" style="--d:.9s" href="#colecao" id="feature" aria-live="polite">
@@ -608,7 +608,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
     ['Ryab','O que quebra o reflexo que antes era perfeito?','ryab'],
     ['Breccia','Cada ruptura é única. Nenhum padrão se repete.','breccia'],
     ['Sol','O círculo é fechado em sua forma e infinito em tudo que existe além dele.','sol'],
-    ['Relíquia','Uma coisa bela é uma alegria para sempre.','reliquia']];
+    ['Relíquia','Uma coisa bela é uma alegria para sempre.','reliquia','Latão banhado a ouro']];
   var CYCLE=5000,imgs=[].slice.call(document.querySelectorAll('#rings img')),btns=[].slice.call(document.querySelectorAll('#picker button')),
       feat=document.getElementById('feature'),fImg=document.getElementById('fImg'),fName=document.getElementById('fName'),fQ=document.getElementById('fQ'),
       picker=document.getElementById('picker'),idx=0,timer=null,heroIn=true;
@@ -620,7 +620,7 @@ footer{background:var(--paper);padding:0 calc(57*var(--u)) 36px;overflow:hidden}
     idx=i;imgs[idx].classList.add('on');
     btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===idx)});
     feat.classList.add('swap');
-    setTimeout(function(){var r=RINGS[idx];fImg.src='img/'+r[2]+'-uso.jpg';fName.textContent=r[0];fQ.textContent=r[1];feat.classList.remove('swap')},400);
+    setTimeout(function(){var r=RINGS[idx];fImg.src='img/'+r[2]+'-uso.jpg';fName.textContent=r[0];fQ.textContent=r[1];document.getElementById('fMat').textContent=r[3]||'Prata 950';feat.classList.remove('swap')},400);
   }
   function auto(){clearTimeout(timer);if(calm||!heroIn)return;timer=setTimeout(function(){show((idx+1)%RINGS.length);auto()},CYCLE)}
   btns.forEach(function(b,j){b.addEventListener('click',function(){show(j);picker.classList.add('stop');clearTimeout(timer)})});
